@@ -42,4 +42,4 @@ subprocess.run([
     "drawtext=textfile=title.txt:fontcolor=white:fontsize=45:x=(w-text_w)/2:y=(h-text_h)/2",
     "-c:v", "libx264",
     "-pix_fmt", "yuv420p",
-    "-c:a", "
+    "-c:a", "aac",
