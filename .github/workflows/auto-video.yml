@@ -5,18 +5,32 @@ on:
   schedule:
     - cron: '30 3 * * *'
 
+permissions:
+  contents: read
+
 jobs:
-  cloud-studio:
+  make-video:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
-      - name: Check Python
-        run: python3 --version
+      - uses: actions/checkout@v4
 
-      - name: Install FFmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: Check Video Engine
-        run: ffmpeg -version
+      - name: Install video tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+
+      - name: Generate video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python studio.py
+
+      - name: Save video for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-short
+          path: output.mp4
+          retention-days: 7
