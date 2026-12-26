@@ -43,5 +43,6 @@ subprocess.run([
     "-c:v", "libx264",
     "-pix_fmt", "yuv420p",
     "-c:a", "aac",
-    "output.mp4"
+"-shortest",
+"output.mp4"
 ], check=True)
