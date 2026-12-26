@@ -1,0 +1,22 @@
+name: AUTO AI STUDIO
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'
+
+jobs:
+  cloud-studio:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Python
+        run: python3 --version
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Check Video Engine
+        run: ffmpeg -version
